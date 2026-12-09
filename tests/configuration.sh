@@ -30,6 +30,7 @@ PEERS='' "$configure"
 "$configure"
 SERVERURL=new.example.org SERVERPORT=51821 "$configure"
 grep -Fq 'Endpoint = new.example.org:51821' "$DATA_DIR/peer_dappnode_admin/peer_dappnode_admin.conf" || fail 'endpoint update'
+grep -Fxq 'ListenPort = 51820' "$DATA_DIR/wg_confs/wg0.conf" || fail 'SERVERPORT changed the container listen port'
 [[ $(cat "$DATA_DIR/server/privatekey-server") == $(sed -n 's/^PrivateKey = //p' "$DATA_DIR/wg_confs/wg0.conf") ]] || fail 'server identity differs'
 INTERNAL_SUBNET=10.25.0.0 "$configure"
 grep -Fq 'Address = 10.25.0.2' "$DATA_DIR/peer_dappnode_admin/peer_dappnode_admin.conf" || fail 'subnet change did not preserve host ID'

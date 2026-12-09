@@ -44,7 +44,7 @@ Its config volume is read-only. The VPN service is the only config writer.
 | --- | --- |
 | `PEERS` | Required; Dappnode sets `dappnode_admin`. Empty means no authorized peers. |
 | `SERVERURL` | Explicit host; otherwise `_DAPPNODE_GLOBAL_HOSTNAME`, then Dappmanager's `HOSTNAME` endpoint. |
-| `SERVERPORT` | `51820`. Update the Compose port mapping too when changing it. |
+| `SERVERPORT` | `51820`. Public port written into client endpoints. The server always listens on 51820 inside the container, so map the host port you choose to container port 51820. |
 | `PEERDNS` | `172.33.1.2,10.20.0.2` (Dappnode BIND); explicit servers only. |
 | `INTERNAL_SUBNET` | `10.24.0.0`; IPv4 /24 addressing, preserving existing host IDs. |
 | `ALLOWEDIPS` | `172.33.0.0/16,10.20.0.0/24`; client-side routed ranges. |

@@ -28,7 +28,11 @@ done
 subnet=${INTERNAL_SUBNET:-10.24.0.0}
 ipv4 "$subnet" || fail 'INTERNAL_SUBNET must be an IPv4 /24 network address.'
 prefix=${subnet%.*}
+# SERVERPORT is the public port written into client endpoints. The server
+# always listens on 51820 inside the container, the port the Compose file
+# publishes; Dappmanager does not let users change that container port.
 port=${SERVERPORT:-51820}
+listen_port=51820
 if ! [[ $port =~ ^[0-9]+$ && ${#port} -le 5 ]] || ! ((10#$port >= 1 && 10#$port <= 65535)); then
     fail 'Invalid SERVERPORT.'
 fi
@@ -138,7 +142,7 @@ mkdir -p "$stage/wg_confs"
 cat > "$stage/wg_confs/wg0.conf" <<EOF
 [Interface]
 Address = $prefix.1
-ListenPort = $port
+ListenPort = $listen_port
 PrivateKey = $KEY_PRIVATE
 PostUp = $post_up
 PostDown = $post_down
