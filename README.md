@@ -216,8 +216,8 @@ Containers are configured using parameters passed at runtime (such as those abov
 | `-v /lib/modules` | Path to host kernel module for situations where it's not already loaded. |
 | `--sysctl=` | Required for client mode. |
 | `--read-only=true` | Run container with a read-only filesystem. Please [read the docs](https://docs.linuxserver.io/misc/read-only/). |
-| `--cap-add=NET_ADMIN` | Neccessary for Wireguard to create its VPN interface. |
-| `--cap-add=SYS_MODULE` | Neccessary for loading Wireguard kernel module if it's not already loaded. |
+| `--cap-add=NET_ADMIN` | Necessary for Wireguard to create its VPN interface. |
+| `--cap-add=SYS_MODULE` | Necessary for loading Wireguard kernel module if it's not already loaded. |
 
 ### Portainer notice
 
